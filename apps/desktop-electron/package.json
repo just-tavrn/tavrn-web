@@ -23,13 +23,13 @@
     "native": "pnpm --filter @tavrn/keywatch-native --filter @tavrn/passkeys-native build"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
-    "@playwright/test": "^1.65.0",
-    "@types/node": "^26.6.6",
-    "electron": "45.2.3",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "electron": "45.5.0",
     "electron-builder": "^26.18.0",
     "typescript": "^5.9.3",
-    "vite": "^8.3.6"
+    "vite": "^8.4.0"
   },
   "dependencies": {
     "electron-updater": "^6.8.11"
