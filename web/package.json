@@ -30,7 +30,7 @@
     "@tavrn/e2ee": "github:just-tavrn/tavrn-js#38fdf17ab4f853569d58bf71f02f1155852943a7&path:e2ee",
     "@tavrn/sdk": "github:just-tavrn/tavrn-js#38fdf17ab4f853569d58bf71f02f1155852943a7&path:sdk",
     "country-flag-emoji-polyfill": "0.1.10",
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.5.0",
     "emojibase-data": "^18.0.0",
     "highlight.js": "^11.12.0",
     "livekit-client": "2.22.4",
