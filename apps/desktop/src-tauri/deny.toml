@@ -50,6 +50,13 @@ ignore = [
     # bindings (gtk-rs 0.18) that Tauri 2's Linux runtime (wry, tao, muda, webkit2gtk) is built on; not part
     # of the app's runtime code, and no Tauri 2 release leaves those bindings yet.
     { id = "RUSTSEC-2024-0370", reason = "unmaintained build-time macro crate of the GTK 3 bindings under Tauri 2 on Linux" },
+    # chrono is soft-deprecated (https://github.com/chronotope/chrono/issues/1768): unmaintained, no vulnerability
+    # reported, no fixed release. It comes only from LiveKit's Rust SDK (feature native-voice: livekit, livekit-data-stream,
+    # and pbjson-types under livekit-protocol), which uses it for Utc::now() and millisecond timestamps of data-stream
+    # metadata and protobuf Timestamps; the shell itself never calls it. Revisit with every LiveKit update (pbjson:
+    # https://github.com/influxdata/pbjson/issues/162). Owner-approved temporary exception (2026-12-10), tracked in
+    # https://github.com/just-tavrn/tavrn-web/issues/261.
+    { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained (no vulnerability) via LiveKit's Rust SDK and pbjson-types only; no upstream release without it; owner-approved 2026-12-10; tracking https://github.com/just-tavrn/tavrn-web/issues/261; expires 2027-03-09" },
 ]
 # Not an ignore, for the record: `cargo audit` also lists RUSTSEC-2024-0429 (glib 0.18 `VariantStrIter`
 # unsound) as a warning. Neither this crate nor any dependency in the tree calls `Variant::array_iter_str` or
