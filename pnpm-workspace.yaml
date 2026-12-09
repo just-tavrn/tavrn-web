@@ -23,6 +23,9 @@ allowBuilds:
 blockExoticSubdeps: false
 minimumReleaseAgeExclude:
   - "@tavrn/*"
+  - minimatch@11.0.12
+  - node-gyp@13.2.0
+  - tar@8.1.6
 overrides:
   "@tavrn/sdk": "github:just-tavrn/tavrn-js#38fdf17ab4f853569d58bf71f02f1155852943a7&path:sdk"
   "@tavrn/e2ee": "github:just-tavrn/tavrn-js#38fdf17ab4f853569d58bf71f02f1155852943a7&path:e2ee"
@@ -41,5 +44,22 @@ overrides:
   #   web client has no Sass sources). Removing it drops chokidar 3 and braces 3.0.3, whose stack-exhaustion
   #   advisory has no fixed release.
   "@excalidraw/excalidraw>sass": "-"
+  # Security overrides for electron-builder 26.18 (the newest stable release; build time only, nothing of it ships in
+  # the app). Its 27 line moves to the same majors (tar 8, minimatch 11, @electron/asar 4) and calls them the same
+  # way: tar.extract/create with a `file`, asar createPackageFromStreams/statFile, new Minimatch(...).match/.set.
+  # Drop each one with electron-builder 27.
+  # - tar 7 (GHSA-wpwg-r92p-fjjh and 20 more: PAX/GNU header parsing, symlink containment) is fixed only in 8.x.
+  #   node-gyp 12 pipes a Node.js stream into tar.extract(), which tar 8 no longer accepts, so @electron/rebuild
+  #   gets node-gyp 13 (tar 8) instead; @electron/rebuild only runs node-gyp for dependencies with a binding.gyp,
+  #   and the shell has none (its native modules are prebuilt .node files).
+  "app-builder-lib>tar": "^8.1.6"
+  "@electron/rebuild>node-gyp": "^13.2.0"
+  # - minimatch 9/10 (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4) is fixed in 11.0.8.
+  "minimatch@>=7.0.0 <11.0.8": "^11.0.12"
+  # - @electron/asar 3 depends on glob 7 (GHSA-c6wh-w8c3-cv3g, fixed in glob 14.0.6); asar 4 uses glob 14.
+  "@electron/asar@<4": "^4.3.4"
+  # - electron-winstaller builds Squirrel.Windows installers only (the Windows shell is NSIS, electron-builder.config.mjs);
+  #   app-builder-lib requires it for the squirrel target only. Removing it drops temp, rimraf 2 and its glob 7.
+  "electron-builder-squirrel-windows>electron-winstaller": "-"
 patchedDependencies:
   livekit-client@2.22.4: patches/livekit-client@2.22.4.patch
