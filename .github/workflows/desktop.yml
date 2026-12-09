@@ -146,7 +146,7 @@ jobs:
             librsvg2-dev libasound2-dev gnome-keyring dbus
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         if: ${{ runner.environment == 'github-hosted' }}
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: ${{ runner.environment == 'github-hosted' }}
         with:
           node-version: 24
@@ -158,7 +158,7 @@ jobs:
         if: ${{ runner.environment == 'github-hosted' }}
         with:
           workspaces: apps/desktop/src-tauri -> target
-      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
+      - uses: taiki-e/install-action@b4a0145386adfac90a0e85917a881f5755a52721 # v2.90.15
         if: ${{ runner.environment == 'github-hosted' }}
         with:
           tool: cargo-deny
@@ -245,7 +245,7 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         if: ${{ runner.environment == 'github-hosted' }}
       # No Actions cache for a release (built from the tag on ubuntu-latest): nothing a cache holds reaches a release.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: ${{ runner.environment == 'github-hosted' }}
         with:
           node-version: 24
@@ -260,7 +260,7 @@ jobs:
           workspaces: |
             apps/desktop-electron/native/keywatch -> target
             apps/desktop-electron/native/passkeys -> target
-      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
+      - uses: taiki-e/install-action@b4a0145386adfac90a0e85917a881f5755a52721 # v2.90.15
         if: ${{ runner.environment == 'github-hosted' }}
         with:
           tool: cargo-deny
@@ -535,7 +535,7 @@ jobs:
           ref: ${{ inputs.release-tag || github.ref }}
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       # No Actions cache for a release: nothing a cache holds reaches a release (by hand: the cache of main's runs).
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: ${{ !inputs.release-tag && 'pnpm' || '' }}
@@ -611,7 +611,7 @@ jobs:
           fi
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       # No Actions cache for a release: nothing a cache holds reaches a release (by hand: the cache of main's runs).
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: ${{ !inputs.release-tag && 'pnpm' || '' }}
@@ -678,7 +678,7 @@ jobs:
           ref: ${{ inputs.release-tag || github.ref }}
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       # No Actions cache for a release: nothing a cache holds reaches a release (by hand: the cache of main's runs).
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: ${{ !inputs.release-tag && 'pnpm' || '' }}
@@ -751,7 +751,7 @@ jobs:
           ref: ${{ inputs.release-tag || github.ref }}
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       # No Actions cache for a release: nothing a cache holds reaches a release (by hand: the cache of main's runs).
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: ${{ !inputs.release-tag && 'pnpm' || '' }}
@@ -821,7 +821,7 @@ jobs:
           ref: ${{ inputs.release-tag }}
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       # No Actions cache in the job that holds the key.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
       - name: Release builds need the owner's updater key
