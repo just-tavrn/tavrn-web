@@ -256,7 +256,7 @@ impl HttpFetcher {
     pub fn new(version: &str) -> Result<Self, String> {
         if rustls::crypto::CryptoProvider::get_default().is_none() {
             // rustls 0.23.48 deprecates the ring provider because it has no post-quantum key exchange; the shell keeps
-            // ring (like the updater and LiveKit's signalling) until the move to aws-lc-rs is decided.
+            // ring (like the updater and LiveKit's signalling) until the move to aws-lc-rs (#262).
             #[allow(deprecated)]
             let _ = rustls::crypto::ring::default_provider().install_default();
         }
