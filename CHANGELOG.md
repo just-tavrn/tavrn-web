@@ -6,6 +6,18 @@ checksums and update files. The node's container image embeds the web client of 
 
 ## Unreleased
 
+- **Security fixes** (December 2026 maintenance):
+  - **Web client:** DOMPurify 3.5.0 ([GHSA-hrxw-jjj6-2g2j](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j),
+    [GHSA-qm7q-q8h9-jg8q](https://github.com/advisories/GHSA-qm7q-q8h9-jg8q)).
+  - **Desktop app (Tauri):** cookie 0.18.3 ([RUSTSEC-2026-0594](https://rustsec.org/advisories/RUSTSEC-2026-0594)),
+    serde_json 1.0.157 (RUSTSEC-2026-0649/0650/0659) and url 2.5.9
+    ([RUSTSEC-2026-0592](https://rustsec.org/advisories/RUSTSEC-2026-0592)); the passkeys module of the Linux app
+    takes the same serde_json and url.
+  - **Build tools:** the Electron packaging runs on tar 8, minimatch 11, @electron/asar 4 and cross-spawn 7.1.2
+    (21 tar advisories such as [GHSA-wpwg-r92p-fjjh](https://github.com/advisories/GHSA-wpwg-r92p-fjjh)); the
+    passkeys tests use rsa 0.10.0 ([RUSTSEC-2023-0071](https://rustsec.org/advisories/RUSTSEC-2023-0071)).
+- Desktop voice: LiveKit's Rust SDK 0.13; Electron 45.5.
+
 - **Security fixes** (0.4.0-rc.15):
   - **Encryption:** `@tavrn/crypto` 0.1.2 with OpenMLS 0.9.2. Removed members can no longer reappear after an external
     commit regrows the ratchet tree ([GHSA-94v4-rg25-x625](https://github.com/openmls/openmls/security/advisories/GHSA-94v4-rg25-x625)),

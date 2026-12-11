@@ -255,6 +255,9 @@ impl HttpFetcher {
 
     pub fn new(version: &str) -> Result<Self, String> {
         if rustls::crypto::CryptoProvider::get_default().is_none() {
+            // rustls 0.23.48 deprecates the ring provider because it has no post-quantum key exchange; the shell keeps
+            // ring (like the updater and LiveKit's signalling) until the move to aws-lc-rs (#262).
+            #[allow(deprecated)]
             let _ = rustls::crypto::ring::default_provider().install_default();
         }
         let policy = reqwest::redirect::Policy::custom(|attempt| {
@@ -278,6 +281,7 @@ fn client_builder() -> reqwest::ClientBuilder {
     #[cfg(target_os = "android")]
     {
         let roots = rustls::RootCertStore { roots: webpki_roots::TLS_SERVER_ROOTS.to_vec() };
+        #[allow(deprecated)] // the ring provider, as in `new`
         let provider = std::sync::Arc::new(rustls::crypto::ring::default_provider());
         if let Ok(config) = rustls::ClientConfig::builder_with_provider(provider).with_safe_default_protocol_versions() {
             let tls = config.with_root_certificates(roots).with_no_client_auth();
@@ -720,6 +724,7 @@ mod tests {
     fn tls_server(cert: Vec<u8>, key: Vec<u8>) -> (u16, std::sync::mpsc::Receiver<String>) {
         use rustls::pki_types::{CertificateDer, PrivateKeyDer};
         use std::io::{Read, Write};
+        #[allow(deprecated)] // the ring provider, as in `new`
         let provider = std::sync::Arc::new(rustls::crypto::ring::default_provider());
         let key = PrivateKeyDer::try_from(key).unwrap_or_else(|e| unreachable!("{e}"));
         let config = rustls::ServerConfig::builder_with_provider(provider)
