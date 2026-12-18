@@ -168,9 +168,14 @@ function fedNode(domain: "a.test" | "b.test", port: string, web: string) {
   });
 }
 
+// The suite runs several Vite dev servers of the same web project side by side (one per node: main, federation a/b, SSO,
+// legal, files policy), each on its own port. Since Vite 8.4 a second dev server of the same project exits with
+// "Found another Vite dev process for this project" unless --bypass-lock is passed.
+const webDev = "pnpm --filter @tavrn/web dev --bypass-lock";
+
 function fedWeb(nodePortOf: string, port: string) {
   return {
-    command: "pnpm --filter @tavrn/web dev",
+    command: webDev,
     cwd: root,
     url: `http://127.0.0.1:${port}`,
     reuseExistingServer: !ci,
@@ -238,7 +243,7 @@ export default defineConfig({
         ...oidcEnv,
     }),
     {
-      command: "pnpm --filter @tavrn/web dev",
+      command: webDev,
       cwd: root,
       url: `http://localhost:${sso.webPort}`,
       reuseExistingServer: !ci,
@@ -246,7 +251,7 @@ export default defineConfig({
       env: { E2E_NODE_PORT: sso.nodePort, E2E_WEB_PORT: sso.webPort },
     },
     {
-      command: "pnpm --filter @tavrn/web dev",
+      command: webDev,
       cwd: root,
       url: webOrigin,
       reuseExistingServer: !ci,
@@ -263,7 +268,7 @@ export default defineConfig({
         TAVRN_VOICE_ENABLED: "false",
     }),
     {
-      command: "pnpm --filter @tavrn/web dev",
+      command: webDev,
       cwd: root,
       url: `http://localhost:${legal.webPort}`,
       reuseExistingServer: !ci,
@@ -282,7 +287,7 @@ export default defineConfig({
         TAVRN_VOICE_ENABLED: "false",
     }),
     {
-      command: "pnpm --filter @tavrn/web dev",
+      command: webDev,
       cwd: root,
       url: `http://localhost:${filesPolicy.webPort}`,
       reuseExistingServer: !ci,
